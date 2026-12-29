@@ -1,77 +1,162 @@
-/* Source Serif for reading, Source Sans for labels, dates and links. Two vertical axes.
-   Duke Navy Blue (#012169) and Duke Royal Blue (#00539B). The picture on the cover is a Gothic nave in one-point
-   perspective, equal bays of equilateral arches; its doorway opens onto the white page. */
+/* Source Serif for reading; Source Sans for labels, dates and controls. Two vertical axes: the left margin and the text column.
+   Duke Navy Blue (#012169) and Duke Royal Blue (#00539B), their tints and shades, and neutrals.
+   The one picture is a Gothic nave in one-point perspective on the cover; its doorway opens onto the white page.
+   Links are one family: glass pills on the cover, paper pills under the lead paper, hairline underlines in running text. */
 @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
-  --navy:#012169; --royal:#00539b; --on:#fff; --on2:#aebad6; --online:#ffffff3d;
-  --page:#fff; --ink:#11141b; --body:#2a2f3a; --ink2:#666d7b; --line:#d8dce4; --link:#012169; --linkline:#01216938; --hover:#00539b;
+  --navy:#012169; --royal:#00539b; --on:#fff; --on2:#b2bedb;
+  --page:#fff; --ink:#11141b; --body:#2a2f3a; --ink2:#646b7a; --line:#dde1e9; --tint:#f3f5f9; --edge:#01216929; --edge2:#01216957;
   --serif:"Source Serif 4",Charter,Georgia,serif; --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gutter:clamp(22px,5vw,64px); --cols:minmax(0,3fr) minmax(0,9fr); --side:206px;
+  --gutter:clamp(22px,5vw,64px); --cols:minmax(0,3fr) minmax(0,9fr); --label:calc(25% - 6px); --bar:48px; --nave:640px;
+  --i-out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.25 8.75l5.5-5.5M4.25 3.25h4.5v4.5'/%3E%3C/svg%3E");
+  --i-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 4.5L6 7.75 9.25 4.5'/%3E%3C/svg%3E");
+  --i-doc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 1.75h-4.5a1.5 1.5 0 0 0-1.5 1.5v9.5a1.5 1.5 0 0 0 1.5 1.5h6.5a1.5 1.5 0 0 0 1.5-1.5v-7.5zM9.25 1.75v3.5h3.5M5.75 8.5h4.5M5.75 11h4.5'/%3E%3C/svg%3E");
+  --i-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='3.25' width='12.5' height='9.5' rx='1.5'/%3E%3Cpath d='M2.25 4.5L8 8.75l5.75-4.25'/%3E%3C/svg%3E");
+  --i-code:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L1.75 8l3.5 3.25M10.75 4.75L14.25 8l-3.5 3.25M9.25 2.75l-2.5 10.5'/%3E%3C/svg%3E");
+  --i-copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='5.25' width='8.5' height='8.5' rx='1.5'/%3E%3Cpath d='M5.25 5.25v-1.5a1.5 1.5 0 0 1 1.5-1.5h5.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-1.5'/%3E%3C/svg%3E");
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.25 8.5l3 3 6.5-7'/%3E%3C/svg%3E");
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--page)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--page);scroll-padding-top:calc(var(--bar) + 24px)}
 body{margin:0;color:var(--ink);font:400 18px/1.56 var(--serif);font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h2,h3,p,pre{margin:0;padding:0;font:inherit}
 a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:#00539b33} .cover ::selection,nav:not(.stuck) ::selection,footer ::selection,.acts a:first-child::selection{background:#ffffff47}
 .nb{white-space:nowrap}
 .wrap{max-width:1240px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right));display:grid;grid-template-columns:var(--cols);column-gap:24px}
 nav,.role,.reach,.when,.where,.acts,.in,.copy,footer{font-family:var(--sans);font-variant-numeric:lining-nums}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:1px}
-.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:#012169;padding:10px 16px} .skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--royal);outline-offset:3px;border-radius:2px} .skip:focus-visible,nav :focus-visible,.cover :focus-visible,footer :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px} .skip:focus{top:12px}
 
-.cover{background:var(--navy);color:var(--on);padding:30px 0 66px;position:relative;overflow:hidden} .cover .wrap{position:relative}
-.nave{position:absolute;bottom:-1px;right:calc(max(var(--gutter),50% - 556px) - 258px);width:640px;height:540px} .light{fill:var(--page)}
-nav{grid-column:2;justify-self:start;display:flex;gap:32px;padding-bottom:58px;font-size:16px;line-height:1.2;color:var(--on2)}
-nav a,.role a,.reach a,footer a{transition:color .15s} nav a:hover,.role a:hover{color:var(--on)}
-.face{display:block;width:200px;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+/* Icons are masks on pseudo-elements: they take the colour of the text and add nothing to the markup. */
+.reach a::before,.acts a::after,.acts button::after,.in::after,#teaching h3 a::after,.copy::before{content:"";flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.acts a,.in,#teaching h3 a{--i:var(--i-out)} .acts button{--i:var(--i-down)} .copy{--i:var(--i-copy)} .copy.done{--i:var(--i-check)}
+.reach [href$=".pdf"]{--i:var(--i-doc)} .reach [href^="mailto"]{--i:var(--i-mail)} .reach [href*="github"]{--i:var(--i-code)}
+
+/* Cover: navy, shaded from the top. The nave stands on the cover's foot with the right side of its doorway on the right margin. */
+.cover{position:relative;overflow:hidden;color:var(--on);padding:107px 0 66px;background:var(--navy)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#000b3a73,#000b3a00 46%);pointer-events:none}
+.cover>.wrap{position:relative;z-index:1}
+/* --nave is the picture's width; the doorway's right side is .403125 of it from the picture's right edge. */
+.nave{position:absolute;bottom:-1px;right:calc(max(var(--gutter),50% - 556px) - var(--nave)*.403125);width:var(--nave);aspect-ratio:32/27;overflow:visible}
+@supports (width:round(1.5px,1px)){.nave{right:calc(round(max(var(--gutter),50% - 556px),1px) - var(--nave)*.403125)}} /* whole pixels keep the hairlines crisp */
+.nave path{vector-effect:non-scaling-stroke} .light{fill:var(--page)}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;padding-top:30px;font-size:16px;line-height:1.2;color:var(--on2)}
+.tabs{grid-column:2;display:flex;gap:12px;margin:0 -10px}
+nav a{position:relative;padding:0 10px}
+.face{position:relative;overflow:hidden;width:200px;max-width:100%;aspect-ratio:4/5;border-radius:10px;box-shadow:0 1px 2px #00092e66,0 16px 32px -12px #00092ea6}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff38}
 .me{display:flex;flex-direction:column;max-width:530px}
 h1{font-size:46px;line-height:1;letter-spacing:-.021em;font-weight:440;margin:-8px 0 0 -.03em}
 .role{margin-top:14px;font-size:17px;line-height:1.4;color:var(--on2)}
 .ask{margin-top:20px;font-size:23px;line-height:1.42;letter-spacing:-.006em;text-wrap:balance}
-.reach{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:17px;line-height:1.2} .reach a{border-bottom:1px solid var(--online);padding-bottom:3px} .reach a:hover{border-color:currentColor}
+.reach{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.reach a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border:1px solid #ffffff2e;border-top-color:#ffffff47;border-radius:18px;font-size:16px;font-weight:500;line-height:1;white-space:nowrap;background:linear-gradient(#ffffff1c,#ffffff10) border-box;box-shadow:0 1px 2px #00092e40;transition:background-color .15s,border-color .15s,transform .1s}
+.reach a::before{width:16px;height:16px;opacity:.92}
 
+/* Once the cover has scrolled away the nav is a slim bar (site.js sets .stuck and aria-current). */
+nav.stuck{position:fixed;padding:0;line-height:var(--bar);color:#596070;background:#ffffffd9;-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 1px #0121691f}
+nav.stuck [aria-current]{color:var(--navy)} nav.stuck a:focus-visible{outline-color:var(--royal);outline-offset:-6px;border-radius:8px}
+nav.stuck [aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;border-bottom:2px solid}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){nav.stuck{background:#fffffff5}}
+
+/* Page. It overlaps the cover's last pixel row, so the doorway meets it without a seam at fractional pixel ratios. */
+main{position:relative;margin-top:-1px;padding:61px 0 26px;background:var(--page)}
+section{padding-bottom:74px} #papers{scroll-margin-top:-12px}
 section .wrap{align-items:baseline}
-main{background:var(--page);padding:60px 0 26px}
-section{padding-bottom:74px} section+section .wrap::before{content:"";grid-column:1/-1;height:1px;background:var(--line);margin-bottom:46px}
-h2{font-size:21px;line-height:1.3;letter-spacing:-.009em;font-weight:440;color:var(--link)}
-article+article{margin-top:46px}
+/* A section opens on a rule: navy and 2px across the label column, then a hairline. Papers opens on the cover's edge. */
+section+section .wrap::before{content:"";grid-column:1/-1;height:2px;margin-bottom:45px;background:linear-gradient(var(--navy),var(--navy)) 0 0/var(--label) 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+h2{position:sticky;top:calc(var(--bar) + 8px);font-size:21px;line-height:1.3;letter-spacing:-.009em;font-weight:500;color:var(--navy)}
+article+article{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
 article header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,4vw,56px);align-items:baseline}
-h3{font-size:21px;line-height:1.28;letter-spacing:-.011em;font-weight:520;font-variant-numeric:lining-nums;text-wrap:balance} h3 a{transition:color .15s} h3 a:hover{color:var(--hover)}
+h3{font-size:21px;line-height:1.28;letter-spacing:-.011em;font-weight:520;font-variant-numeric:lining-nums;text-wrap:balance}
 .first h3{font-size:25px;line-height:1.24;letter-spacing:-.014em;font-weight:460;text-wrap:pretty}
 .when{color:var(--ink2);font-size:16px;white-space:nowrap}
-.who{color:var(--ink2);text-wrap:pretty} header+.who{margin-top:6px} .first header+.who{margin-top:15px} .who b{font-weight:600;color:var(--ink)}
+.who{color:var(--ink2);text-wrap:balance} header+.who{margin-top:6px} .first header+.who{margin-top:15px} .who b{font-weight:600;color:var(--ink)}
 .where{color:var(--ink2);font-size:16px;margin-top:2px}
 .gist{margin-top:15px;max-width:36em;color:var(--body);text-wrap:pretty} header+.gist{margin-top:7px} .gist+.who{margin-top:6px}
-.acts{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;line-height:1.35}
-.acts a,.acts button,.in,.copy{color:var(--link);border-bottom:1px solid var(--linkline);transition:color .15s,border-color .15s} .in{font-size:16px;line-height:1.35}
-.acts a:hover,.acts button:hover,.acts [aria-expanded=true],.in:hover,.copy:hover{color:var(--hover);border-color:currentColor}
-.soft{border-bottom:1px solid var(--line);transition:color .15s,border-color .15s} .soft:hover{color:var(--hover);border-color:currentColor}
-.fold{display:none;position:relative} .fold.open{display:block}
-.fold p,.fold pre{margin-top:22px;padding-left:24px;border-left:1px solid var(--line);font-size:17px;line-height:1.58;max-width:38.1em;color:var(--body)}
-.fold pre{overflow-x:auto;max-width:48em;font:13.5px/1.62 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace} .fold code{font:inherit} .copy{position:absolute;right:0;top:0;font-size:15px;background:var(--page)}
 
-footer{background:var(--navy);color:var(--on2);font-size:16px;line-height:1.4;padding:32px 0 36px}
-footer p{grid-row:1} footer p+p{grid-column:2} footer .date{justify-self:end} footer a:hover{color:var(--on)}
+/* Links in text: a hairline underline. Titles show theirs on hover; links that leave the list carry a small arrow. */
+.role a,h3 a,.in,.soft,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .15s,text-decoration-color .15s}
+.role a{text-decoration-color:#ffffff4d} h3 a{text-decoration-color:transparent;text-underline-offset:.18em} .soft{text-decoration-color:#646b7a59} footer a{text-decoration-color:#ffffff40}
+.in{font-size:16px;font-weight:500;line-height:1.35;white-space:nowrap;color:var(--navy);text-decoration-color:#01216947}
+.in::after{display:inline-block;width:9px;height:9px;margin-left:4px;opacity:.6;transition:opacity .15s,transform .15s}
+#teaching h3 a{padding-right:.82em;margin-right:-.82em} /* the hanging arrow stays inside the link's box and focus ring */
+#teaching h3 a::after{display:inline-block;width:.5em;height:.5em;margin:0 -.82em 0 .32em;color:var(--navy);opacity:.55;transition:opacity .15s,transform .15s}
 
-#papers{scroll-margin-top:46px}
-#teaching h3 a,.role a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--linkline)} .role a{text-decoration-color:var(--online)}
+/* Under the lead paper: paper pills, the paper itself in navy. An arrow leaves the page; a chevron opens in place,
+   and those two stand apart as a pair, at the right end of the text measure wherever the row is one line. */
+.acts,.tog{display:flex;gap:8px} .acts{margin-top:20px;max-width:36em;flex-wrap:wrap} .acts a:last-of-type{margin-right:auto}
+.acts a,.acts button,.copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--edge);border-radius:16px;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;color:var(--navy);background:var(--page);box-shadow:0 1px 1px #0121690a;transition:background-color .15s,border-color .15s}
+.acts a::after,.acts button::after{width:10px;height:10px;opacity:.6;transition:transform .2s,opacity .15s}
+.acts a:first-child{color:#fff;background:var(--navy);border-color:transparent;box-shadow:0 1px 2px #01216933} .acts a:first-child::after{opacity:.8}
+.acts [aria-expanded=true]{background:var(--tint);border-color:var(--edge2)} .acts [aria-expanded=true]::after{opacity:1;transform:rotate(180deg)}
 
-@media (max-width:1060px){.nave{right:calc(var(--gutter) - 220px);width:544px;height:459px} .me{max-width:440px} .face{width:190px} h1{font-size:46px} .ask{font-size:21px} nav{padding-bottom:44px} .first h3{font-size:24px;text-wrap:balance}}
-@media (max-width:920px){
-  .cover{padding:22px 0 168px} .cover .wrap{grid-template-columns:108px minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:20px} nav{grid-column:1/-1;grid-row:1;justify-self:start;gap:22px;padding-bottom:28px}
-  .face{width:100%;grid-row:2/4} .me{display:contents} h1{font-size:36px;grid-column:2;grid-row:2;margin-top:-6px} .role{grid-column:2;grid-row:3;margin-top:9px;line-height:1.42}
-  .ask{grid-column:1/-1;grid-row:4;font-size:21.5px;margin-top:24px} .reach{grid-column:1/-1;grid-row:5;margin-top:0} .nave{right:50%;transform:translateX(50%);width:450px;height:380px;-webkit-mask-image:linear-gradient(to top,#000 112px,transparent 160px);mask-image:linear-gradient(to top,#000 112px,transparent 160px)}
-  main{padding-top:36px} section{padding-bottom:48px} section .wrap{display:block} section+section .wrap::before{display:block;margin-bottom:28px}
-  h2{margin:0 0 14px} article header{display:block} article+article{margin-top:36px} .first{margin-top:0} .first h3{text-wrap:pretty}
-  .fold p,.fold pre{padding-left:16px} footer .wrap{grid-template-columns:auto auto;justify-content:space-between} footer p:first-child{display:none} footer p+p{grid-column:auto}
-  #papers{scroll-margin-top:28px} nav{flex-wrap:wrap;row-gap:8px} footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px}
-  nav a,.reach a,.acts a,.acts button{position:relative} nav a::after,.reach a::after{content:"";position:absolute;inset:-12px -7px} .acts a::after,.acts button::after{content:"";position:absolute;inset:-8px -7px} .reach,.acts{row-gap:16px}
+/* Abstract and BibTeX open in place as a sheet, outdented so that its text stays on the column. */
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s cubic-bezier(.3,.7,.2,1),visibility 0s .22s} .fold.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.fold>div{min-height:0;overflow:hidden;margin:0 -24px;padding:0 24px}
+.sheet{position:relative;margin:16px -24px 2px;padding:19px 23px 21px;max-width:calc(36em + 48px);border:1px solid #0121690d;border-radius:12px;background:var(--tint)}
+.sheet p{font-size:17px;line-height:1.58;color:var(--body);text-wrap:pretty}
+.sheet pre{overflow-x:auto;padding:2px 0;font:13.5px/1.62 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;color:var(--body)} .sheet code{font:inherit}
+.copy{position:absolute;right:23px;top:7px;height:28px;padding:0 11px 0 9px;border-radius:14px;font-size:14.5px} .copy::before{width:14px;height:14px;opacity:.75}
+
+/* Footer: the same navy, shaded towards the foot. */
+footer{color:var(--on2);font-size:16px;line-height:1.4;padding:44px 0 calc(48px + env(safe-area-inset-bottom));background:linear-gradient(var(--navy),#011b5a)}
+footer .wrap{align-items:baseline} footer p{grid-row:1} footer p+p{grid-column:2} footer .date{justify-self:end}
+footer p:first-child{font:440 16px/1.4 var(--serif);letter-spacing:-.004em;color:var(--on)}
+
+/* Hover, only where the pointer can hover; after a tap nothing stays lit. */
+@media (hover:hover){
+  nav a:hover{color:var(--on);transition:color .15s} nav.stuck a:hover{color:var(--navy)} .role a:hover,footer a:hover{color:var(--on);text-decoration-color:currentColor}
+  .reach a:hover{background-color:#ffffff1f;border-color:#ffffff5c;border-top-color:#ffffff75}
+  h3 a:hover{color:var(--royal);text-decoration-color:#00539b66} .in:hover,.soft:hover{color:var(--royal);text-decoration-color:currentColor}
+  .in:hover::after,#teaching h3 a:hover::after,.acts a:hover::after{opacity:1;transform:translate(1px,-1px)} #teaching h3 a:hover::after{color:inherit}
+  .acts a:hover,.acts button:hover,.copy:hover{background:#f4f7fc;border-color:var(--edge2)} .acts button:hover::after{opacity:1}
+  .acts a:first-child:hover{background:var(--royal);border-color:transparent}
 }
-@media (max-width:360px){.cover .wrap{grid-template-columns:88px minmax(0,1fr);column-gap:16px} h1{font-size:33px} nav{gap:15px;font-size:15px}}
+/* Pressed, after hover so that it also shows under a mouse. */
+.reach a:active{transform:scale(.98)} .acts a:active,.acts button:active,.copy:active{background:#e9eef7} .acts a:first-child:active{background:#011c5c}
+
+/* Narrower desktops: the cover tightens, and the nave shrinks with the width so that its outer pier stays clear of the contact pills. */
+@media (max-width:1100px){:root{--nave:clamp(408px,138.24% - 865px,544px)} .cover{padding-top:93px} .me{max-width:440px} .face{width:190px} .ask{font-size:21px} .first h3{font-size:24px;text-wrap:balance}}
+/* One column: the cover stacks, the nave moves to its foot and fades out under the contact pills. */
+@media (max-width:920px){
+  :root{--label:48px;--nave:450px}
+  .cover{padding:69px 0 168px} .cover>.wrap{grid-template-columns:108px minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:20px}
+  nav{padding-top:22px} nav .wrap,section .wrap{display:block} .tabs{gap:2px}
+  .face{width:100%;grid-row:1/3;border-radius:8px} .me{display:contents} h1{font-size:36px;grid-column:2;grid-row:1;margin-top:-6px} .role{grid-column:2;grid-row:2;margin-top:9px;line-height:1.42}
+  .ask{grid-column:1/-1;grid-row:3;font-size:21.5px;margin-top:24px} .reach{grid-column:1/-1;grid-row:4;margin-top:0}
+  .nave{right:calc(50% - 225px);overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 112px,transparent 160px);mask-image:linear-gradient(to top,#000 112px,transparent 160px)}
+  section{padding-bottom:48px} section+section .wrap::before{display:block;margin-bottom:27px}
+  h2{position:static;margin:0 0 14px} article header{display:block} .first h3{text-wrap:pretty}
+  .fold>div{margin:0 -16px;padding:0 16px} .sheet{margin:14px -16px 2px;padding:15px 15px 17px} .copy{position:relative;right:auto;top:auto;margin-top:12px} /* Copy sits under the listing, clear of its lines */
+  footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between} footer p:first-child{display:none}
+  /* touch targets reach about 44px */
+  .reach a,.acts a,.acts button{position:relative} nav:not(.stuck) a::before{content:"";position:absolute;inset:-12px 0} .reach a::after,.acts a::before,.acts button::before{content:"";position:absolute;inset:-7px -3px} .copy::after{content:"";position:absolute;inset:-8px -3px}
+}
+@media (max-width:657px){.acts a:last-of-type{margin-right:12px}} /* the row wraps: the pair of toggles follows in line, 12px further off */
+@media (max-width:520px){.tabs{gap:0;justify-content:space-between} .reach{gap:8px} .reach a{gap:6px;padding:0 11px 0 9px;font-size:14.5px} .reach a::before{width:14px;height:14px}}
+@media (max-width:440px){.reach a{flex:1 1 auto;justify-content:center}} /* phones: the three contact pills fill one line */
+@media (max-width:383px){.reach{gap:6px} .reach a{gap:5px;padding:0 9px 0 8px;font-size:14px}}
+@media (max-width:360px){.cover>.wrap{grid-template-columns:88px minmax(0,1fr);column-gap:16px} h1{font-size:33px} nav{font-size:15px}}
+@media (max-width:358px){.reach a{padding:0 9px} .reach a::before{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* Forced colours drop backgrounds and shadows: borders keep the edges, icons take the system text colours. */
+@media (forced-colors:active){
+  .nave{display:none} nav.stuck{background:Canvas;border-bottom:1px solid} section+section .wrap::before{border-top:1px solid;background:none}
+  .reach a::before,.acts a::after,.in::after,#teaching h3 a::after{forced-color-adjust:none;background:LinkText} .acts button::after,.copy::before{forced-color-adjust:none;background:ButtonText}
+}
 @media print{
-  :root{--page:#fff;--ink:#000;--body:#111;--ink2:#444;--line:#bbb} body{font-size:10.5pt;line-height:1.42}
-  nav,.nave,.acts button,.fold,.skip,footer{display:none!important} .cover{background:none;color:#000;padding:0 0 8pt} .cover .wrap{grid-template-columns:26mm minmax(0,1fr);column-gap:7mm} .role,.reach{color:#333;font-size:9.5pt} .ask{font-size:12pt;margin-top:8pt} h1{font-size:22pt;margin-top:0} .face{width:26mm}
-  main{padding:10pt 0 0} section{padding-bottom:14pt} section+section .wrap::before{margin-bottom:12pt} article{break-inside:avoid} article+article{margin-top:11pt} .first h3,h3{font-size:12.5pt} h2{font-size:15pt;margin-bottom:7pt} .when,.where,.acts,.in{font-size:9.5pt}
+  :root{--navy:#000;--royal:#000;--ink:#000;--body:#111;--ink2:#444;--line:#bbb} body{font-size:10.5pt;line-height:1.42}
+  nav,.nave,.cover::after,.face::after,.tog,.fold,.skip,footer,.reach a::before,.acts a::after,.in::after,h3 a::after{display:none!important}
+  .cover{background:none;color:#000;padding:0 0 8pt} .cover>.wrap{grid-template-columns:26mm minmax(0,1fr);column-gap:7mm} .face{width:26mm;border-radius:0;box-shadow:none}
+  h1{font-size:22pt;margin-top:0} .role,.reach{color:#333;font-size:9.5pt} .role a{text-decoration:none} .ask{font-size:12pt;margin-top:8pt}
+  .reach{gap:0 14pt} .acts{gap:4pt 12pt;max-width:none}
+  .reach a,.acts a,.acts a:first-child{display:inline;height:auto;margin:0;padding:0;border:0;border-radius:0;color:inherit;background:none;box-shadow:none;font-size:inherit;font-weight:400}
+  .acts a,.in,#teaching h3 a{text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:.22em;text-decoration-color:#999} .in{font-weight:400}
+  main{margin:0;padding:10pt 0 0} section{padding-bottom:14pt} section+section .wrap::before{height:0;margin-bottom:12pt;border-top:.5pt solid var(--line);background:none}
+  h2{position:static;font-size:15pt;margin-bottom:7pt} article{break-inside:avoid} article+article{margin-top:11pt;padding-top:0;border-top:0} .first h3,h3{font-size:12.5pt} .when,.where,.acts,.in{font-size:9.5pt}
 }
