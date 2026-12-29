@@ -18,14 +18,15 @@ for (const c of document.querySelectorAll('.copy')) c.addEventListener('click', 
 
 // The nav is fixed as a bar once the cover is out of sight. The current section is the last one whose top is above
 // mid-viewport, and at the very end of the page it is the last section. A section the reader has just chosen in the
-// nav (or the one named in the address) stays current until the page is scrolled again, provided the jump put it in view.
+// nav (or the one named in the address) stays current while its top is in the upper half of the screen.
 const nav = document.querySelector('nav'), cover = document.querySelector('.cover');
 const tabs = [...nav.querySelectorAll('a')], parts = tabs.map(a => document.querySelector(a.hash));
 const end = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
 let picked = -1, at = 0;
 function place() {
   nav.classList.toggle('stuck', cover.getBoundingClientRect().bottom < 1);
-  if (scrollY !== at) picked = -1;
+  const top = parts[picked]?.getBoundingClientRect().top;
+  if (!(top >= 0 && (top <= innerHeight / 2 || scrollY === at && end()))) picked = -1;
   let now = picked;
   if (now < 0) {
     parts.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= innerHeight / 2) now = i; });
@@ -33,13 +34,8 @@ function place() {
   }
   tabs.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
 }
-function pick() {
-  at = scrollY; picked = tabs.findIndex(a => a.hash === location.hash);
-  const top = parts[picked]?.getBoundingClientRect().top;
-  if (!(top >= 0 && (top <= innerHeight / 2 || end()))) picked = -1;
-  place();
-}
-tabs.forEach(a => a.addEventListener('click', () => setTimeout(pick)));
+function pick() { at = scrollY; picked = tabs.findIndex(a => a.hash === location.hash); place(); }
+tabs.forEach(a => a.addEventListener('click', e => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || setTimeout(pick)));
 addEventListener('scroll', place, { passive: true });
 addEventListener('resize', place);
 addEventListener('load', pick);

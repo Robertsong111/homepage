@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--page);
 body{margin:0;color:var(--ink);font:400 18px/1.56 var(--serif);font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h2,h3,p,pre{margin:0;padding:0;font:inherit}
 a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-::selection{background:#00539b33} .cover ::selection,nav:not(.stuck) ::selection,footer ::selection,.acts a:first-child::selection{background:#ffffff47}
+::selection{background:#00539b33} .cover ::selection,nav:not(.stuck) ::selection,footer ::selection,.acts a:first-child::selection{background:#ffffff47;color:#fff}
 .nb{white-space:nowrap}
 .wrap{max-width:1240px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right));display:grid;grid-template-columns:var(--cols);column-gap:24px}
 nav,.role,.reach,.when,.where,.acts,.in,.copy,footer{font-family:var(--sans);font-variant-numeric:lining-nums}
@@ -41,7 +41,7 @@ nav,.role,.reach,.when,.where,.acts,.in,.copy,footer{font-family:var(--sans);fon
 .cover>.wrap{position:relative;z-index:1}
 /* --nave is the picture's width; the doorway's right side is .403125 of it from the picture's right edge. */
 .nave{position:absolute;bottom:-1px;right:calc(max(var(--gutter),50% - 556px) - var(--nave)*.403125);width:var(--nave);aspect-ratio:32/27;overflow:visible}
-@supports (width:round(1.5px,1px)){.nave{right:calc(round(max(var(--gutter),50% - 556px),1px) - var(--nave)*.403125)}} /* whole pixels keep the hairlines crisp */
+@supports (right:round(max(1px,50% - 556px),1px)){.nave{right:calc(round(max(var(--gutter),50% - 556px),1px) - var(--nave)*.403125)}} /* whole pixels keep the hairlines crisp */
 .nave path{vector-effect:non-scaling-stroke} .light{fill:var(--page)}
 nav{position:absolute;z-index:5;top:0;left:0;right:0;padding-top:30px;font-size:16px;line-height:1.2;color:var(--on2)}
 .tabs{grid-column:2;display:flex;gap:12px;margin:0 -10px}
@@ -73,7 +73,7 @@ h2{position:sticky;top:calc(var(--bar) + 8px);font-size:21px;line-height:1.3;let
 article+article{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
 article header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,4vw,56px);align-items:baseline}
 h3{font-size:21px;line-height:1.28;letter-spacing:-.011em;font-weight:520;font-variant-numeric:lining-nums;text-wrap:balance}
-.first h3{font-size:25px;line-height:1.24;letter-spacing:-.014em;font-weight:460;text-wrap:pretty}
+.first h3{font-size:25px;line-height:1.24;letter-spacing:-.014em;font-weight:460;text-wrap:pretty} .first h3 a{scroll-margin-top:-16px} /* focus after the Papers jump leaves the page where it is */
 .when{color:var(--ink2);font-size:16px;white-space:nowrap}
 .who{color:var(--ink2);text-wrap:balance} header+.who{margin-top:6px} .first header+.who{margin-top:15px} .who b{font-weight:600;color:var(--ink)}
 .where{color:var(--ink2);font-size:16px;margin-top:2px}
@@ -81,7 +81,7 @@ h3{font-size:21px;line-height:1.28;letter-spacing:-.011em;font-weight:520;font-v
 
 /* Links in text: a hairline underline. Titles show theirs on hover; links that leave the list carry a small arrow. */
 .role a,h3 a,.in,.soft,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .15s,text-decoration-color .15s}
-.role a{text-decoration-color:#ffffff4d} h3 a{text-decoration-color:transparent;text-underline-offset:.18em} .soft{text-decoration-color:#646b7a59} footer a{text-decoration-color:#ffffff40}
+.role a{text-decoration-color:#ffffff4d} h3 a{text-decoration-color:transparent;text-underline-offset:.18em} h3 a:not(:hover){text-decoration-line:none} .soft{text-decoration-color:#646b7a59} footer a{text-decoration-color:#ffffff40}
 .in{font-size:16px;font-weight:500;line-height:1.35;white-space:nowrap;color:var(--navy);text-decoration-color:#01216947}
 .in::after{display:inline-block;width:9px;height:9px;margin-left:4px;opacity:.6;transition:opacity .15s,transform .15s}
 #teaching h3 a{padding-right:.82em;margin-right:-.82em} /* the hanging arrow stays inside the link's box and focus ring */
