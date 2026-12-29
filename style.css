@@ -70,6 +70,8 @@ section .wrap{align-items:baseline}
 /* A section opens on a rule: navy and 2px across the label column, then a hairline. Papers opens on the cover's edge. */
 section+section .wrap::before{content:"";grid-column:1/-1;height:2px;margin-bottom:45px;background:linear-gradient(var(--navy),var(--navy)) 0 0/var(--label) 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
 h2{position:sticky;top:calc(var(--bar) + 8px);font-size:21px;line-height:1.3;letter-spacing:-.009em;font-weight:500;color:var(--navy)}
+/* Papers carries a link to the Scholar profile: under the label on wide screens, at the far end of its line on narrow ones. */
+.side{position:sticky;top:calc(var(--bar) + 8px)} .side h2{position:static} .side .in{display:inline-block;margin-top:6px;scroll-margin-top:-16px} /* as for the lead title: focus after the Papers jump leaves the page where it is */
 article+article{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
 article header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,4vw,56px);align-items:baseline}
 h3{font-size:21px;line-height:1.28;letter-spacing:-.011em;font-weight:520;font-variant-numeric:lining-nums;text-wrap:balance}
@@ -132,10 +134,11 @@ footer p:first-child{font:440 16px/1.4 var(--serif);letter-spacing:-.004em;color
   .nave{right:calc(50% - 225px);overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 112px,transparent 160px);mask-image:linear-gradient(to top,#000 112px,transparent 160px)}
   section{padding-bottom:48px} section+section .wrap::before{display:block;margin-bottom:27px}
   h2{position:static;margin:0 0 14px} article header{display:block} .first h3{text-wrap:pretty}
+  .side{position:static;display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px} .side h2{margin:0} .side .in{position:relative;margin-top:0}
   .fold>div{margin:0 -16px;padding:0 16px} .sheet{margin:14px -16px 2px;padding:15px 15px 17px} .copy{position:relative;right:auto;top:auto;margin-top:12px} /* Copy sits under the listing, clear of its lines */
   footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between} footer p:first-child{display:none}
   /* touch targets reach about 44px */
-  .reach a,.acts a,.acts button{position:relative} nav:not(.stuck) a::before{content:"";position:absolute;inset:-12px 0} .reach a::after,.acts a::before,.acts button::before{content:"";position:absolute;inset:-7px -3px} .copy::after{content:"";position:absolute;inset:-8px -3px}
+  .reach a,.acts a,.acts button{position:relative} nav:not(.stuck) a::before{content:"";position:absolute;inset:-12px 0} .reach a::after,.acts a::before,.acts button::before{content:"";position:absolute;inset:-7px -3px} .copy::after{content:"";position:absolute;inset:-8px -3px} .side .in::before{content:"";position:absolute;inset:-12px -8px}
 }
 @media (max-width:657px){.acts a:last-of-type{margin-right:12px}} /* the row wraps: the pair of toggles follows in line, 12px further off */
 @media (max-width:520px){.tabs{gap:0;justify-content:space-between} .reach{gap:8px} .reach a{gap:6px;padding:0 11px 0 9px;font-size:14.5px} .reach a::before{width:14px;height:14px}}
@@ -158,5 +161,5 @@ footer p:first-child{font:440 16px/1.4 var(--serif);letter-spacing:-.004em;color
   .reach a,.acts a,.acts a:first-child{display:inline;height:auto;margin:0;padding:0;border:0;border-radius:0;color:inherit;background:none;box-shadow:none;font-size:inherit;font-weight:400}
   .acts a,.in,#teaching h3 a{text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:.22em;text-decoration-color:#999} .in{font-weight:400}
   main{margin:0;padding:10pt 0 0} section{padding-bottom:14pt} section+section .wrap::before{height:0;margin-bottom:12pt;border-top:.5pt solid var(--line);background:none}
-  h2{position:static;font-size:15pt;margin-bottom:7pt} article{break-inside:avoid} article+article{margin-top:11pt;padding-top:0;border-top:0} .first h3,h3{font-size:12.5pt} .when,.where,.acts,.in{font-size:9.5pt}
+  h2{position:static;font-size:15pt;margin-bottom:7pt} .side{position:static;margin-bottom:7pt} article{break-inside:avoid} article+article{margin-top:11pt;padding-top:0;border-top:0} .first h3,h3{font-size:12.5pt} .when,.where,.acts,.in{font-size:9.5pt}
 }
